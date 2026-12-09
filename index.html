@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow | CI/CD Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">⚡ DevFlow</div>
+
+        <p class="menu-title">WORKSPACE</p>
+        <a class="active" href="#overview">▦ Dashboard</a>
+        <a href="#pipeline">⇄ Pipelines</a>
+        <a href="#activity">◷ Activity Logs</a>
+        <a href="#deployment">☁ Deployments</a>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <strong>Developer</strong>
+                    <small>Project Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h2>CI/CD Dashboard</h2>
+            </div>
+            <div class="top-actions">
+                <span class="live-indicator">● System Online</span>
+                <button class="theme-btn" id="themeBtn">☾</button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="tag">DEVOPS PROJECT</span>
+                <h1>Build. Test. Deploy.</h1>
+                <p>Monitor your continuous integration and delivery pipeline in real time.</p>
+            </div>
+            <button class="primary-btn" id="runBtn">▶ Run Pipeline</button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Builds</span>
+                <h2 id="totalBuilds">128</h2>
+                <small>↑ Project build count</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Successful Builds</span>
+                <h2 id="successBuilds">116</h2>
+                <small class="green">● Successful executions</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Failed Builds</span>
+                <h2 id="failedBuilds">12</h2>
+                <small class="red">● Failed executions</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Success Rate</span>
+                <h2 id="successRate">90.6%</h2>
+                <small>Overall build performance</small>
+            </div>
+        </section>
+
+        <section class="panel" id="pipeline">
+            <div class="section-heading">
+                <div>
+                    <h2>Pipeline Overview</h2>
+                    <p>Continuous Integration and Continuous Deployment</p>
+                </div>
+                <span class="status-badge" id="pipelineStatus">● Ready</span>
+            </div>
+
+            <div class="pipeline">
+                <div class="pipeline-stage" id="stage1">
+                    <div class="stage-icon">⌘</div>
+                    <h3>Source</h3>
+                    <p>Git Commit</p>
+                    <span>Waiting</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-stage" id="stage2">
+                    <div class="stage-icon">⚙</div>
+                    <h3>Build</h3>
+                    <p>Compile Code</p>
+                    <span>Waiting</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-stage" id="stage3">
+                    <div class="stage-icon">✓</div>
+                    <h3>Test</h3>
+                    <p>Run Tests</p>
+                    <span>Waiting</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-stage" id="stage4">
+                    <div class="stage-icon">☁</div>
+                    <h3>Deploy</h3>
+                    <p>Publish App</p>
+                    <span>Waiting</span>
+                </div>
+            </div>
+
+            <div class="pipeline-footer">
+                <span id="pipelineMessage">Your pipeline is ready to execute.</span>
+                <span id="buildTimer">Last build: Not started</span>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="panel" id="deployment">
+                <div class="section-heading">
+                    <div>
+                        <h2>Deployment Status</h2>
+                        <p>Application environment</p>
+                    </div>
+                </div>
+
+                <div class="deployment-box">
+                    <div class="deploy-icon">🌐</div>
+                    <div>
+                        <h3>Production Environment</h3>
+                        <p id="deployStatus">Waiting for deployment</p>
+                    </div>
+                </div>
+
+                <div class="deployment-info">
+                    <span>Platform</span>
+                    <strong>GitHub Pages</strong>
+                    <span>Deployment</span>
+                    <strong id="deployVersion">Not deployed</strong>
+                </div>
+            </div>
+
+            <div class="panel" id="activity">
+                <div class="section-heading">
+                    <div>
+                        <h2>Activity Logs</h2>
+                        <p>Recent pipeline events</p>
+                    </div>
+                    <button class="clear-btn" id="clearLogs">Clear</button>
+                </div>
+
+                <div class="logs" id="logs">
+                    <div class="log-item">
+                        <span class="log-dot"></span>
+                        <div>
+                            <strong>Dashboard initialized</strong>
+                            <small>System ready</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>DevFlow CI/CD Dashboard</span>
+            <span>Built with HTML, CSS & JavaScript</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
