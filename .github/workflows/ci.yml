@@ -7,10 +7,17 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    name: Automated Testing
+    name: Test and Validate
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
 
     steps:
       - name: Checkout Repository
@@ -19,7 +26,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate Website Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "Website files validation successful"
 
       - name: Run Automated Tests
         run: npm test
+
+      - name: Generate Pipeline Summary
+        if: always()
+        run: |
+          echo "## DevFlow CI Pipeline" >> $GITHUB_STEP_SUMMARY
+          echo "- Node.js Version: ${{ matrix.node-version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Website Validation: Completed" >> $GITHUB_STEP_SUMMARY
+          echo "- Automated Tests: Check job results above" >> $GITHUB_STEP_SUMMARY
