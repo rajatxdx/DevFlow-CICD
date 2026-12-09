@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: devflow-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Test and Validate
