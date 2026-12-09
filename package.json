@@ -1,0 +1,21 @@
+{
+  "name": "ci-cd-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatxdx/DevFlow-CICD.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rajatxdx/DevFlow-CICD/issues"
+  },
+  "homepage": "https://github.com/rajatxdx/DevFlow-CICD#readme"
+}
